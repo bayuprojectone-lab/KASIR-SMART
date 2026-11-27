@@ -313,8 +313,25 @@ function localDel(store,id){return new Promise((res,rej)=>{let q=db.transaction(
 async function api(action,payload={}){
   if(!GOOGLE_ID_TOKEN||APP_SCRIPT_URL.includes('PASTE_')) return null;
   const body={action,credential:GOOGLE_ID_TOKEN,...payload};
-  const r=await fetch(APP_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),cache:'no-store'});
-  return await r.json();
+  const r=await fetch(APP_SCRIPT_URL,{
+    method:'POST',
+    redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8','Accept':'application/json'},
+    body:JSON.stringify(body),
+    cache:'no-store',
+    credentials:'omit'
+  });
+  const text=await r.text();
+  if(!text.trim()){
+    throw new Error('Google Apps Script mengembalikan respons kosong. Pastikan Web App sudah Deploy sebagai versi baru, Execute as: Me, Who has access: Anyone, dan URL /exec yang dipakai benar.');
+  }
+  let data;
+  try{data=JSON.parse(text)}catch(e){
+    const preview=text.replace(/\s+/g,' ').slice(0,220);
+    throw new Error('Respons Google Apps Script bukan JSON. HTTP '+r.status+' — '+preview);
+  }
+  if(!r.ok) throw new Error(data?.error||('HTTP '+r.status));
+  return data;
 }
 async function all(store){if(REMOTE_DB_READY){try{let r=await api('pull');if(r?.ok&&r.data?.[store])return r.data[store]}catch(e){console.warn('Remote pull gagal',e)}}return localAll(store)}
 async function put(store,v){await localPut(store,v);if(REMOTE_DB_READY){try{await api('put',{store,value:v})}catch(e){console.warn('Remote save gagal',e)}}return v}
