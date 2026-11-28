@@ -301,8 +301,8 @@ function toggleSidebar(){document.querySelector('.side').classList.toggle('colla
 function toggleCompact(){document.body.classList.toggle('compact-mode');toast(document.body.classList.contains('compact-mode')?'Mode ringkas aktif':'Mode ringkas dimatikan')}
 function toggleAdminMenu(){document.getElementById('adminMenu')?.classList.toggle('hidden')}
 function safeCloseApp(){if(confirm('Keluar dari tampilan aplikasi? Data IndexedDB tetap tersimpan.')){showPage('dashboard');toast('Aplikasi tetap terbuka untuk keamanan browser.')}}
-const APP_SCRIPT_URL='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';
-const GOOGLE_CLIENT_ID='422161017720-292qahfh2ilutr6hq8fh37mfqlbhpqsb.apps.googleusercontent.com';
+const APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbw4RIAc2qATFXlIJh09u1_fwQurW8Umk7CE1izeTBEKJPPpY0HnTDEZdMD_b7QKTb-p/exec';
+const GOOGLE_CLIENT_ID='422161017720-3jedj8p86qlp9rofhdbtgj2l5iujelf2.apps.googleusercontent.com';
 let USER_EMAIL='';
 let GOOGLE_ID_TOKEN='';
 let REMOTE_DB_READY=false;
